@@ -2,11 +2,9 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FiUpload, FiFile, FiImage, FiX, FiCheck } from 'react-icons/fi';
 import { booksAPI } from '../services/api';
-import { useAuth } from '../context/AuthContext';
 
 const UploadBooksPage = () => {
   const navigate = useNavigate();
-  const { user } = useAuth();
 
   const [formData, setFormData] = useState({
     title: '',
@@ -151,7 +149,7 @@ const UploadBooksPage = () => {
       uploadData.append('coverImage', files.coverImage);
       uploadData.append('pdfFile', files.pdfFile);
 
-      const response = await booksAPI.uploadBook(uploadData);
+      await booksAPI.uploadBook(uploadData);
       setSuccess(true);
 
       // Reset form after successful upload

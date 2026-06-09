@@ -38,11 +38,12 @@ const BookReaderPage = () => {
   const [bookmarks, setBookmarks] = useState([]);
   const [isBookmarked, setIsBookmarked] = useState(false);
 
-  useEffect(() => {
-    fetchBookDetails();
-    fetchUserRating();
-    fetchBookmarks();
-  }, [id]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+useEffect(() => {
+  fetchBookDetails();
+  fetchUserRating();
+  fetchBookmarks();
+}, [id]);
 
   const fetchBookDetails = async () => {
     try {
@@ -212,7 +213,7 @@ const BookReaderPage = () => {
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div className="flex items-start space-x-4">
               <img
-                src={`http://localhost:5000/${book.coverImage}`}
+                src={`${process.env.REACT_APP_API_URL.replace('/api', '')}/${book.coverImage.replace(/\\/g, '/')}`}
                 alt={book.title}
                 className="w-20 h-28 object-cover rounded-lg shadow-md"
                 onError={(e) => {
@@ -353,7 +354,7 @@ const BookReaderPage = () => {
             <div className="bg-white rounded-lg shadow-lg p-4">
               <div className="flex justify-center">
                 <Document
-                  file={`http://localhost:5000/${book.pdfFile}`}
+                  file={`${process.env.REACT_APP_API_URL.replace('/api', '')}/${book.pdfFile.replace(/\\/g, '/')}`}
                   onLoadSuccess={onDocumentLoadSuccess}
                   loading={
                     <div className="flex justify-center items-center h-96">

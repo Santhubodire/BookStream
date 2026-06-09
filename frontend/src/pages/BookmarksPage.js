@@ -2,13 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { FiBookmark, FiTrash2, FiBookOpen, FiUser, FiX } from 'react-icons/fi';
 import { bookmarksAPI } from '../services/api';
-import { useAuth } from '../context/AuthContext';
 
 const BookmarksPage = () => {
   const [bookmarks, setBookmarks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [deleteModal, setDeleteModal] = useState({ show: false, bookmark: null });
-  const { user } = useAuth();
 
   useEffect(() => {
     fetchBookmarks();
@@ -93,7 +91,7 @@ const BookmarksPage = () => {
                   className="flex items-start space-x-4 flex-1 hover:opacity-80 transition duration-200"
                 >
                   <img
-                    src={`http://localhost:5000/${group.book.coverImage}`}
+                    src={`${process.env.REACT_APP_API_URL.replace('/api', '')}/${group.book.coverImage.replace(/\\/g, '/')}`}
                     alt={group.book.title}
                     className="w-16 h-24 object-cover rounded-lg shadow-md"
                     onError={(e) => {

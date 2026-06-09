@@ -11,9 +11,10 @@ const BooksPage = () => {
   const [totalPages, setTotalPages] = useState(1);
   const [totalBooks, setTotalBooks] = useState(0);
 
-  useEffect(() => {
-    fetchBooks();
-  }, [currentPage, searchTerm]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+useEffect(() => {
+  fetchBooks();
+}, [currentPage, searchTerm]);
 
   const fetchBooks = async () => {
     try {
@@ -127,7 +128,7 @@ const BooksPage = () => {
               >
                 <div className="aspect-[3/4] mb-4 overflow-hidden rounded-lg">
                   <img
-                    src={`http://localhost:5000/${book.coverImage}`}
+                    src={`${process.env.REACT_APP_API_URL.replace('/api', '')}/${book.coverImage.replace(/\\/g, '/')}`}
                     alt={book.title}
                     className="w-full h-full object-cover"
                     onError={(e) => {
