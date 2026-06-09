@@ -11,9 +11,9 @@ const BooksPage = () => {
   const [totalPages, setTotalPages] = useState(1);
   const [totalBooks, setTotalBooks] = useState(0);
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
 useEffect(() => {
   fetchBooks();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
 }, [currentPage, searchTerm]);
 
   const fetchBooks = async () => {

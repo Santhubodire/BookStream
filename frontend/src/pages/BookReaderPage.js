@@ -38,11 +38,11 @@ const BookReaderPage = () => {
   const [bookmarks, setBookmarks] = useState([]);
   const [isBookmarked, setIsBookmarked] = useState(false);
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
 useEffect(() => {
   fetchBookDetails();
   fetchUserRating();
   fetchBookmarks();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
 }, [id]);
 
   const fetchBookDetails = async () => {
